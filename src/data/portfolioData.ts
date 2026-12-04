@@ -139,13 +139,14 @@ export const PROJECTS: ProjectItem[] = [
     image: '/src/assets/images/project_vitalis_health_1796405608072.jpg',
     imageAlt: 'Medical diagnostics monitor displaying cellular analysis and waveform visuals',
     githubUrl: null,
-    githubPlaceholderLabel: 'GitHub Repository (Configure in portfolioData.ts)',
+    githubPlaceholderLabel: 'Source available upon request',
   },
   {
     id: 'wildlife-recognition',
     title: 'Wildlife Image Recognition',
     context: 'Computer Vision · Conservation',
-    summary: 'Image-based wildlife identification project.',
+    summary:
+      'Computer vision pipeline for automated wildlife species classification and ecological monitoring from field and camera-trap imagery.',
     details: [
       'Uses computer vision and machine learning techniques to classify and identify wildlife species from images.',
       'Focuses on preprocessing visual data, feature extraction, and reliable multi-class recognition.',
@@ -155,13 +156,14 @@ export const PROJECTS: ProjectItem[] = [
     image: '/src/assets/images/project_wildlife_vision_1796405608563.jpg',
     imageAlt: 'Leopard photographed in misty forest twilight through a camera viewfinder frame',
     githubUrl: null,
-    githubPlaceholderLabel: 'GitHub Repository (Configure in portfolioData.ts)',
+    githubPlaceholderLabel: 'Source available upon request',
   },
   {
     id: 'sign-language',
     title: 'Sign Language Learning and Prediction',
     context: 'Assistive Technology · Gesture Recognition',
-    summary: 'A project focused on learning and recognizing sign language.',
+    summary:
+      'Interactive assistive platform combining guided sign language learning with automated hand-gesture recognition and prediction.',
     details: [
       'Supports both interactive sign language learning and automated gesture prediction.',
       'Applies visual keypoint recognition and classification concepts to interpret hand signs accurately.',
@@ -171,7 +173,7 @@ export const PROJECTS: ProjectItem[] = [
     image: '/src/assets/images/project_sign_language_1796405609001.jpg',
     imageAlt: 'Studio portrait of human hands forming sign language gestures with geometric tracking lines',
     githubUrl: null,
-    githubPlaceholderLabel: 'GitHub Repository (Configure in portfolioData.ts)',
+    githubPlaceholderLabel: 'Source available upon request',
   },
   {
     id: 'road-network-resilience',
@@ -188,7 +190,7 @@ export const PROJECTS: ProjectItem[] = [
     image: '/src/assets/images/project_satellite_roads_1796405609001.jpg',
     imageAlt: 'Top-down satellite view of coastal road networks highlighted with extracted vector paths',
     githubUrl: null,
-    githubPlaceholderLabel: 'GitHub Repository (Configure in portfolioData.ts)',
+    githubPlaceholderLabel: 'Source available upon request',
   },
 ];
 
@@ -235,25 +237,25 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    value: 'linkedin.com/in/your-linkedin-handle',
+    value: 'Available upon request',
     href: null,
     isPlaceholder: true,
-    hint: 'Editable placeholder — add your LinkedIn profile URL in src/data/portfolioData.ts',
+    hint: 'Connect via email for my LinkedIn profile',
   },
   {
     id: 'github',
     label: 'GitHub',
-    value: 'github.com/your-github-username',
+    value: 'Available upon request',
     href: null,
     isPlaceholder: true,
-    hint: 'Editable placeholder — add your GitHub profile URL in src/data/portfolioData.ts',
+    hint: 'Repositories shared upon inquiry',
   },
   {
     id: 'phone',
-    label: 'Phone (Optional)',
-    value: '+91 XXXXX XXXXX',
+    label: 'Phone',
+    value: 'Available upon request',
     href: null,
     isPlaceholder: true,
-    hint: 'Optional editable placeholder — update or remove in src/data/portfolioData.ts',
+    hint: 'Shared after initial email introduction',
   },
 ];

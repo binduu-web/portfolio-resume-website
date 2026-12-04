@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight, Github, Layers } from 'lucide-react';
+import { ArrowUpRight, Github, Layers, Lock } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/portfolioData';
 import ProjectModal from './ProjectModal';
 
@@ -14,6 +14,7 @@ function ProjectCard({
   onSelect: (project: ProjectItem) => void;
 }) {
   const [imgError, setImgError] = useState(false);
+  const projectNumber = String(index + 1).padStart(2, '0');
 
   return (
     <motion.article
@@ -41,11 +42,11 @@ function ProjectCard({
               alt={project.imageAlt}
               referrerPolicy="no-referrer"
               onError={() => setImgError(true)}
-              className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#0b1024]/85 via-[#0b1024]/20 to-transparent"
+              className="absolute inset-0 bg-gradient-to-t from-[#0b1024]/90 via-[#0b1024]/25 to-transparent"
             />
           </>
         ) : (
@@ -56,6 +57,15 @@ function ProjectCard({
             </p>
           </div>
         )}
+
+        <span className="absolute top-3.5 left-3.5 rounded-full border border-slate-200/15 bg-[#060914]/80 px-2.5 py-1 font-mono text-[11px] font-medium text-violet-200 backdrop-blur-md">
+          {projectNumber}
+        </span>
+
+        <span className="absolute top-3.5 right-3.5 inline-flex items-center gap-1 rounded-full border border-slate-200/15 bg-[#060914]/80 px-2.5 py-1 text-[11px] font-medium text-slate-100 opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100">
+          <span>Inspect</span>
+          <ArrowUpRight className="h-3 w-3 text-violet-300" aria-hidden="true" />
+        </span>
       </button>
 
       {/* Card content */}
@@ -65,23 +75,32 @@ function ProjectCard({
           <h3 className="headline-balance mt-2 font-display text-2xl font-semibold text-white">
             {project.title}
           </h3>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
             {project.summary}
           </p>
 
           <div className="mt-5 border-t border-slate-200/10 pt-4">
-            <p className="text-xs font-medium text-slate-400">Technologies</p>
-            <p className="mt-1.5 text-sm text-slate-200">
-              {project.technologies.join(' · ')}
+            <p className="text-[11px] font-medium tracking-wide uppercase text-slate-400">
+              Tech Stack
             </p>
+            <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label={`Technologies used in ${project.title}`}>
+              {project.technologies.map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded-md border border-slate-200/10 bg-[#060914]/65 px-2.5 py-1 font-mono text-[11px] text-slate-200"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/10 pt-5">
+        <div className="no-print mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/10 pt-5">
           <button
             type="button"
             onClick={() => onSelect(project)}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-violet-600/90 px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-violet-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-violet-600/95 px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-violet-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
           >
             <span>Project Overview</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -101,10 +120,11 @@ function ProjectCard({
             <button
               type="button"
               onClick={() => onSelect(project)}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-slate-200/15 px-3.5 py-2 text-xs font-medium text-slate-300 whitespace-nowrap shrink-0 transition-colors hover:border-violet-400/40 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+              title="Source code details available upon request"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-200/12 bg-slate-900/40 px-3.5 py-2 text-xs font-medium text-slate-300 whitespace-nowrap shrink-0 transition-colors hover:border-violet-400/40 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
             >
-              <Github className="h-3.5 w-3.5 text-violet-300" aria-hidden="true" />
-              <span>GitHub Link Placeholder</span>
+              <Lock className="h-3.5 w-3.5 text-violet-300" aria-hidden="true" />
+              <span>Code on Request</span>
             </button>
           )}
         </div>
@@ -120,8 +140,10 @@ export default function ProjectsSection() {
     <section id="projects" className="border-t border-slate-200/10 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="max-w-2xl">
-          <p className="text-sm font-medium text-violet-300">Selected Projects</p>
-          <h2 className="headline-balance mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <p className="font-mono text-xs font-medium tracking-wider uppercase text-violet-300">
+            03 / Selected Projects
+          </p>
+          <h2 className="headline-balance mt-2.5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Applied AI, computer vision, and software engineering builds
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-300">
